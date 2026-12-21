@@ -47,6 +47,38 @@
 #' @export
 #'
 #' @examples
+#' library(omock)
+#' library(dplyr)
+#' library(CohortConstructor)
+#' library(OmopMultistate)
+#'
+#' trans <- transMat(
+#'   x = list(2, integer()),
+#'   names = c("treated", "untreated")
+#' )
+#' cohort <- mockCdmFromTables(tables = list(
+#'   states = tibble(
+#'     cohort_definition_id = c(1L, 2L), subject_id = 1L,
+#'     cohort_start_date = as.Date(c("2020-01-01", "2020-01-11")),
+#'     cohort_end_date = as.Date(c("2020-01-10", "2020-01-20"))
+#'   ),
+#'   observation_period = tibble(
+#'     observation_period_id = 1L, person_id = 1L,
+#'     observation_period_start_date = as.Date("2020-01-01"),
+#'     observation_period_end_date = as.Date("2020-01-20"),
+#'     period_type_concept_id = 0L
+#'   )
+#' ))
+#' cohort$states <- cohort$states |>
+#'   renameCohort(c("treated", "untreated"))
+#'
+#' result <- prepareMultistateData(
+#'   cohort = cohort$states,
+#'   trans = trans,
+#'   stateHierarchy = c("treated", "untreated")
+#' )
+#' tidy(result)
+#'
 #' \donttest{
 #' library(CohortConstructor)
 #' library(dplyr)

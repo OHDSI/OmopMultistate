@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Prepare cohort records from the Observational Medical Outcomes Partnership (OMOP) Common Data Model for multi-state analyses. Define permitted transitions between cohort-defined states, estimate state occupation probabilities overall and across strata, and visualise the results. Analyses use the 'survival' and 'mstate' packages and return standard 'omopgenerics' summarised results.
+Prepare cohort records from the Observational Medical Outcomes Partnership (OMOP) Common Data Model for multi-state analyses. Define permitted transitions between cohort-defined states, estimate state occupation probabilities overall and across strata, and visualise the results. Analyses use the 'survival' and 'mstate' packages and return standard 'omopgenerics' summarised results. Multi-state probability estimation follows Putter, Fiocco, and Geskus (2007) \doi{10.1002/sim.2712}.
 }
 \details{
 Start with a cohort table containing one cohort per state and use
