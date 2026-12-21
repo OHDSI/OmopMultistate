@@ -72,12 +72,12 @@
 #' cohort$states <- cohort$states |>
 #'   renameCohort(c("treated", "untreated"))
 #'
-#' result <- prepareMultistateData(
+#' msData <- prepareMultistateData(
 #'   cohort = cohort$states,
 #'   trans = trans,
 #'   stateHierarchy = c("treated", "untreated")
 #' )
-#' tidy(result)
+#' msData
 #'
 #' \donttest{
 #' library(CohortConstructor)
