@@ -111,6 +111,44 @@ library(dplyr)
 library(omock)
 library(OmopMultistate)
 
+trans <- transMat(
+  x = list(2, integer()),
+  names = c("treated", "untreated")
+)
+cdm <- mockCdmFromTables(tables = list(
+  states = tibble(
+    cohort_definition_id = rep(c(1L, 2L), each = 3L),
+    subject_id = rep(1:3, 2),
+    cohort_start_date = as.Date(c(
+      "2020-01-01", "2020-01-01", "2020-01-01",
+      "2020-01-11", "2020-01-21", "2020-01-31"
+    )),
+    cohort_end_date = as.Date(c(
+      "2020-01-10", "2020-01-20", "2020-01-30",
+      "2020-01-20", "2020-01-30", "2020-02-09"
+    ))
+  ),
+  observation_period = tibble(
+    observation_period_id = 1:3,
+    person_id = 1:3,
+    observation_period_start_date = as.Date(rep("2020-01-01", 3)),
+    observation_period_end_date = as.Date(rep("2020-02-09", 3)),
+    period_type_concept_id = 0L
+  )
+))
+cdm$states <- cdm$states |>
+  renameCohort(c("treated", "untreated"))
+
+result <- summariseMultistateProbabilities(
+  cohort = cdm$states,
+  trans = trans,
+  followUpDays = 30,
+  stateHierarchy = c("treated", "untreated")
+)
+
+tidy(result)
+
+\donttest{
 cdm <- mockCdmFromDataset(datasetName = "GiBleed")
 
 # An illustrative concept set: aspirin 81 mg oral tablets.
@@ -167,6 +205,7 @@ bySex |>
   head()
 
 cdmDisconnect(cdm)
+}
 
 }
 \seealso{
